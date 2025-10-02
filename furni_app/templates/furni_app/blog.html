@@ -1,0 +1,159 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block body_block %}
+ <!-- Start Hero Section -->
+    <div class="hero">
+        <div class="container">
+            {% if about %}
+                    <div class="row justify-content-between">
+                        <div class="col-lg-5">
+                            <div class="intro-excerpt">
+                                <h1><span class="d-block">{{ about.2.title }}</span></h1>
+                                <p class="mb-4">{{ about.2.description }}</p>
+                                <p><a href="" class="btn btn-secondary me-2">Shop Now</a><a href="#"
+                                                                                            class="btn btn-white-outline">Explore</a>
+                                </p>
+                            </div>
+                        </div>
+                        <div class="col-lg-7">
+                            <div class="hero-img-wrap">
+                                <img src="/{{ about.2.image }}" class="img-fluid">
+                            </div>
+                        </div>
+                    </div>
+            {% else %}
+                <p>toi bi ngu</p>
+            {% endif %}
+        </div>
+    </div>
+    <!-- End Hero Section -->
+    <!-- Start Blog Section -->
+    <div class="blog-section">
+        <div class="container">
+
+            <div class="row">
+                {% if item %}
+                    {% for i in item %}
+                        <div class="col-12 col-sm-6 col-md-4 mb-5">
+                            <div class="post-entry">
+                                <a href="{% url 'furni_app:blog_detail' pk=i.pk %}" class="post-thumbnail"><img src="/{{ i.image }}" alt="Image"
+                                                                        class="img-fluid"></a>
+                                <div class="post-content-entry">
+                                    <h3><a href="#">{{ i.title }}</a></h3>
+                                    <div class="meta">
+                                        <a href="#">{{ i.author }}</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    {% endfor %}
+
+                {% else %}
+                    <p>toi bi ngu</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+    <!-- End Blog Section -->
+    <!-- Start Testimonial Slider -->
+    <div class="testimonial-section">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-7 mx-auto text-center">
+                    <h2 class="section-title">Testimonials</h2>
+                </div>
+            </div>
+
+            <div class="row justify-content-center">
+                <div class="col-lg-12">
+                    <div class="testimonial-slider-wrap text-center">
+
+                        <div id="testimonial-nav">
+                            <span class="prev" data-controls="prev"><span class="fa fa-chevron-left"></span></span>
+                            <span class="next" data-controls="next"><span class="fa fa-chevron-right"></span></span>
+                        </div>
+
+                        <div class="testimonial-slider">
+                            {% if testimonial %}
+                                {% for i in testimonial %}
+                                    <div class="item">
+                                        <div class="row justify-content-center">
+                                            <div class="col-lg-8 mx-auto">
+
+                                                <div class="testimonial-block text-center">
+                                                    <blockquote class="mb-5">
+                                                        <p>{{ i.description }}</p>
+                                                    </blockquote>
+
+                                                    <div class="author-info">
+                                                        <div class="author-pic">
+                                                            <img src="/{{ i.image }}" alt="Maria Jones"
+                                                                 class="img-fluid">
+                                                        </div>
+                                                        <h3 class="font-weight-bold">{{ i.name }}</h3>
+                                                        <span class="position d-block mb-3">{{ i.position }}</span>
+                                                    </div>
+                                                </div>
+
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="item">
+                                        <div class="row justify-content-center">
+                                            <div class="col-lg-8 mx-auto">
+
+                                                <div class="testimonial-block text-center">
+                                                    <blockquote class="mb-5">
+                                                        <p>{{ i.description }}</p>
+                                                    </blockquote>
+
+                                                    <div class="author-info">
+                                                        <div class="author-pic">
+                                                            <img src="/{{ i.image }}" alt="Maria Jones"
+                                                                 class="img-fluid">
+                                                        </div>
+                                                        <h3 class="font-weight-bold">{{ i.name }}</h3>
+                                                        <span class="position d-block mb-3">{{ i.position }}</span>
+                                                    </div>
+                                                </div>
+
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="item">
+                                        <div class="row justify-content-center">
+                                            <div class="col-lg-8 mx-auto">
+
+                                                <div class="testimonial-block text-center">
+                                                    <blockquote class="mb-5">
+                                                        <p>{{ i.description }}</p>
+                                                    </blockquote>
+
+                                                    <div class="author-info">
+                                                        <div class="author-pic">
+                                                            <img src="/{{ i.image }}" alt="Maria Jones"
+                                                                 class="img-fluid">
+                                                        </div>
+                                                        <h3 class="font-weight-bold">{{ i.name }}</h3>
+                                                        <span class="position d-block mb-3">{{ i.position }}</span>
+                                                    </div>
+                                                </div>
+
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <!-- END item -->
+                                {% endfor %}
+                            {% else %}
+                                <p>toi bi ngu</p>
+                            {% endif %}
+
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- End Testimonial Slider -->
+{% endblock %}

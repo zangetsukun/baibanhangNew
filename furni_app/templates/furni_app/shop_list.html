@@ -1,0 +1,48 @@
+{% extends 'furni_app/base.html' %}
+{% load static %}
+{% block body_block %}
+<div class="hero">
+    <div class="container">
+        <div class="row justify-content-between align-items-center">
+            <div class="col-lg-6">
+                <div class="intro-excerpt">
+                    <h1>Shop</h1>
+                </div>
+            </div>
+            <div class="col-lg-6 text-lg-end text-start mt-3 mt-lg-0">
+                <!-- Nếu chưa cần thêm sản phẩm thì ẩn nút này -->
+                <a href="{% url 'furni_app:shop_create' %}" class="btn btn-primary">
+                Add product
+            </a>
+            </div>
+
+        </div>
+    </div>
+</div>
+<!-- End Hero Section -->
+
+<div class="untree_co-section product-section before-footer-section">
+    <div class="container">
+        <div class="row mb-5">
+            {% if shop %}
+            {% for i in shop %}
+            <!-- Start Column -->
+            <div class="col-12 col-md-4 col-lg-3 mb-5">
+                <a class="product-item" href="{% url 'furni_app:shop_detail' pk=i.pk %}">
+                    <img src="/{{ i.image }}" class="img-fluid product-thumbnail">
+                    <h3 class="product-title">{{ i.name }}</h3>
+                    <strong class="product-price">${{ i.price }}</strong>
+                    <span class="icon-cross">
+                                    <img src="{% static 'images/cross.svg' %}" class="img-fluid">
+                                </span>
+                </a>
+            </div>
+            <!-- End Column -->
+            {% endfor %}
+            {% else %}
+            <p>Chưa có sản phẩm nào.</p>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

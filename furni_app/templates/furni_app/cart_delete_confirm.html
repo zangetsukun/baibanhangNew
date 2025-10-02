@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block body_block %}
+
+<div class="container mt-5">
+    <h2>Delete Cart Item</h2>
+    {% if cart_item %}
+    <p>Are you sure you want to delete <strong>{{ cart_item.product.name }}</strong> from your cart?</p>
+
+    <form method="post">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-danger">Yes, Delete</button>
+        <a href="{% url 'furni_app:cart' %}" class="btn btn-secondary">Cancel</a>
+    </form>
+    {% else %}
+    <p>Cart item not found.</p>
+    {% endif %}
+</div>
+
+{% endblock %}

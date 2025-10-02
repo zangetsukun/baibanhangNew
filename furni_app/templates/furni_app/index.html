@@ -1,0 +1,321 @@
+{% extends "base.html" %}
+{% load static %}
+{% block body_block %}
+
+<!-- Start Hero Section -->
+<div class="hero">
+    <div class="container">
+        {% if modern %}
+        {% for md in modern %}
+        <div class="row justify-content-between">
+            <div class="col-lg-5">
+                <div class="intro-excerpt">
+                    <h1><span class="d-block">{{ md.name }}</span></h1>
+                    <p class="mb-4">{{ md.description }}</p>
+                    <p>
+                    <p><a href="{% url 'furni_app:shop' %}" class="btn btn-secondary me-2">Shop Now</a><a href="#"
+                                                                                                          class="btn btn-white-outline">Explore</a>
+                    </p>
+                </div>
+            </div>
+            <div class="col-lg-7">
+                <div class="hero-img-wrap">
+                    <img src="{{ md.image }}" class="img-fluid">
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+        {% else %}
+        <p>toi bi ngu</p>
+        {% endif %}
+    </div>
+</div>
+<!-- End Hero Section -->
+
+<!-- Start Product Section -->
+<div class="product-section">
+    <div class="container">
+        <div class="row row-cols-lg-4">
+
+            <!-- Start Column 1 -->
+            <div class="col">
+                <h2 class="mb-4 section-title">Crafted with excellent material.</h2>
+                <p class="mb-4">Nullam ac aliquet velit.
+                    Aliquam vulputate velit imperdiet dolor tempor tristique.
+                </p>
+                <p><a href="{% url 'furni_app:shop' %}" class="btn">Explore</a></p>
+            </div>
+            <!-- End Column 1 -->
+
+            {% if explore %}
+            {% for ex in explore %}
+            <!-- Start Column 2 -->
+            <div class="col">
+                <a class="product-item" href="{% url 'furni_app:cart' %}">
+                    <img src="{{ ex.image.url }}" class="img-fluid product-thumbnail" alt="{{ ex.name }}">
+                    <h3 class="product-title">{{ ex.name }}</h3>
+                    <strong class="product-price">{{ ex.price }}</strong>
+
+                    <span class="icon-cross">
+                                <img src="{% static 'images/cross.svg' %}" class="img-fluid" alt="Add to cart">
+                            </span>
+                </a>
+            </div>
+            <!-- End Column 2 -->
+            {% endfor %}
+            {% else %}
+            <p>toi bi ngu</p>
+            {% endif %}
+
+        </div>
+    </div>
+</div>
+<!-- End Product Section -->
+
+
+<!-- Start Why Choose Us Section -->
+<div class="why-choose-section">
+    <div class="container">
+        <div class="row justify-content-between">
+            {% if choose %}
+            <div class="col-lg-6">
+                <h2 class="section-title">{{ choose.4.title }}</h2>
+                <p>{{ choose.4.description }}.</p>
+
+                <div class="row my-5">
+                    {% for i in choose %}
+                    {% if forloop.counter <= 4 %}
+                    <div class="col-6 col-md-6">
+                        <div class="feature">
+                            <div class="icon">
+                                <img src="{{ i.image.url }}" alt="Image" class="img-fluid">
+                            </div>
+                            <h3>{{ i.title }}</h3>
+                            <p>{{ i.description }}</p>
+                        </div>
+                    </div>
+                    {% endif %}
+                    {% endfor %}
+
+                </div>
+            </div>
+
+            <div class="col-lg-5">
+                <div class="img-wrap">
+                    <img src="{{ choose.4.image.url }}" alt="Image" class="img-fluid">
+                </div>
+            </div>
+            {% else %}
+            <p>toi bi ngu</p>
+            {% endif %}
+        </div>
+    </div>
+</div>
+<!-- End Why Choose Us Section -->
+
+<!-- Start We Help Section -->
+<div class="we-help-section">
+    <div class="container">
+        <div class="row justify-content-between">
+            {% if help %}
+            <div class="col-lg-7 mb-5 mb-5">
+                <div class="imgs-grid">
+                    <div class="grid grid-1">
+                        <img src="{{ help.0.image }}" alt="Untree.co">
+                    </div>
+                    <div class="grid grid-2">
+                        <img src="{{ help.1.image }}" alt="Untree.co">
+                    </div>
+                    <div class="grid grid-3">
+                        <img src="{{ help.2.image }}" alt="Untree.co">
+                    </div>
+                </div>
+
+            </div>
+            <div class="col-lg-5 ps-lg-5">
+                <h2 class="section-title mb-4">{{ help.0.title }}</h2>
+                <p>{{ help.0.description }}</p>
+
+                <ul class="list-unstyled custom-list my-4">
+                    <li>{{ help.0.detail }}</li>
+                    <li>{{ help.0.detail }}</li>
+                    <li>{{ help.0.detail }}</li>
+                    <li>{{ help.0.detail }}</li>
+                </ul>
+                <p><a herf="#" class="btn">Explore</a></p>
+            </div>
+
+            {% else %}
+            <p>toi bi ngu</p>
+            {% endif %}
+        </div>
+    </div>
+</div>
+<!-- End We Help Section -->
+
+<!-- Start Popular Product -->
+<div class="popular-product">
+    <div class="container">
+        <div class="row">
+            {% if popular %}
+            {% for i in popular %}
+            <div class="col-12 col-md-6 col-lg-4 mb-4 mb-lg-0">
+                <div class="product-item-sm d-flex">
+                    <div class="thumbnail">
+                        <img src="{{ i.image }}" alt="Image" class="img-fluid">
+                    </div>
+                    <div class="pt-3">
+                        <h3>{{ i.name }}</h3>
+                        <p>{{ i.description }} </p>
+                        <p><a href="#">Read More</a></p>
+                    </div>
+                </div>
+            </div>
+
+            {% endfor %}
+            {% else %}
+            <p>toi bi ngu</p>
+            {% endif %}
+        </div>
+    </div>
+</div>
+<!-- End Popular Product -->
+
+<!-- Start Testimonial Slider -->
+<div class="testimonial-section">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-7 mx-auto text-center">
+                <h2 class="section-title">Testimonials</h2>
+            </div>
+        </div>
+
+        <div class="row justify-content-center">
+            <div class="col-lg-12">
+                <div class="testimonial-slider-wrap text-center">
+
+                    <div id="testimonial-nav">
+                        <span class="prev" data-controls="prev"><span class="fa fa-chevron-left"></span></span>
+                        <span class="next" data-controls="next"><span class="fa fa-chevron-right"></span></span>
+                    </div>
+
+                    <div class="testimonial-slider">
+                        {% if testimonial %}
+                        {% for i in testimonial %}
+                        <div class="item">
+                            <div class="row justify-content-center">
+                                <div class="col-lg-8 mx-auto">
+
+                                    <div class="testimonial-block text-center">
+                                        <blockquote class="mb-5">
+                                            <p>{{ i.description }}</p>
+                                        </blockquote>
+
+                                        <div class="author-info">
+                                            <div class="author-pic">
+                                                <img src="/{{ i.image }}" alt="Maria Jones"
+                                                     class="img-fluid">
+                                            </div>
+                                            <h3 class="font-weight-bold">{{ i.name }}</h3>
+                                            <span class="position d-block mb-3">{{ i.position }}</span>
+                                        </div>
+                                    </div>
+
+                                </div>
+                            </div>
+                        </div>
+                        <div class="item">
+                            <div class="row justify-content-center">
+                                <div class="col-lg-8 mx-auto">
+
+                                    <div class="testimonial-block text-center">
+                                        <blockquote class="mb-5">
+                                            <p>{{ i.description }}</p>
+                                        </blockquote>
+
+                                        <div class="author-info">
+                                            <div class="author-pic">
+                                                <img src="/{{ i.image }}" alt="Maria Jones"
+                                                     class="img-fluid">
+                                            </div>
+                                            <h3 class="font-weight-bold">{{ i.name }}</h3>
+                                            <span class="position d-block mb-3">{{ i.position }}</span>
+                                        </div>
+                                    </div>
+
+                                </div>
+                            </div>
+                        </div>
+                        <div class="item">
+                            <div class="row justify-content-center">
+                                <div class="col-lg-8 mx-auto">
+
+                                    <div class="testimonial-block text-center">
+                                        <blockquote class="mb-5">
+                                            <p>{{ i.description }}</p>
+                                        </blockquote>
+
+                                        <div class="author-info">
+                                            <div class="author-pic">
+                                                <img src="/{{ i.image }}" alt="Maria Jones"
+                                                     class="img-fluid">
+                                            </div>
+                                            <h3 class="font-weight-bold">{{ i.name }}</h3>
+                                            <span class="position d-block mb-3">{{ i.position }}</span>
+                                        </div>
+                                    </div>
+
+                                </div>
+                            </div>
+                        </div>
+                        <!-- END item -->
+                        {% endfor %}
+                        {% else %}
+                        <p>toi bi ngu</p>
+                        {% endif %}
+
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- End Testimonial Slider -->
+
+<!-- Start Blog Section -->
+<div class="blog-section">
+    <div class="container">
+        <div class="row mb-5">
+            <div class="col-md-6">
+                <h2 class="section-title">Recent Blog</h2>
+            </div>
+            <div class="col-md-6 text-start text-md-end">
+                <a href="{% url 'furni_app:blog' %}" class="more">View All Posts</a>
+            </div>
+        </div>
+
+        <div class="row">
+            {% if blog %}
+            {% for i in blog %}
+            <div class="col-12 col-sm-6 col-md-4 mb-4 mb-md-0">
+                <div class="post-entry">
+                    <a href="#" class="post-thumbnail"><img src="/{{ i.img }}" alt="Image"
+                                                            class="img-fluid"></a>
+                    <div class="post-content-entry">
+                        <h3><a href="#">{{ i.title }}</a></h3>
+                        <div class="meta">
+                            <span><a href="#">{{ i.description }}</a></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+            {% else %}
+            <p>toi bi ngu</p>
+            {% endif %}
+        </div>
+    </div>
+</div>
+<!-- End Blog Section -->
+{% endblock %}
